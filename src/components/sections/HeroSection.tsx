@@ -6,7 +6,6 @@ import { heroHighlights, profileData } from "@/content/portfolio";
 
 export function HeroSection() {
   const [imgError, setImgError] = useState(false);
-  const [kilauActive, setKilauActive] = useState(false);
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const portraitDesktopRef = useRef<HTMLDivElement | null>(null);
 
@@ -39,15 +38,7 @@ export function HeroSection() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      onMouseMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const relY = e.clientY - rect.top;
-        setKilauActive(relY <= rect.height * 0.55);
-      }}
-      onMouseLeave={() => setKilauActive(false)}
-      className={`relative overflow-hidden border-b border-[var(--color-border)] ${
-        kilauActive ? "hero-portfolio-active" : ""
-      }`}
+      className="relative overflow-hidden border-b border-[var(--color-border)]"
     >
       {/* Full-bleed Edge-to-Edge PORTFOLIO Backdrop with clean kilau sweep */}
       <div

@@ -70,26 +70,25 @@ export function SiteHeader() {
             </div>
           </a>
 
-          {/* Desktop Nav (balanced center placement & proportional icon size; mobile drawer unchanged) */}
-          <nav
-            aria-label="Navigasi utama"
-            className="hidden lg:flex flex-1 items-center justify-center gap-2.5"
-          >
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                aria-label={item.label}
-                title={item.label}
-                className="inline-flex items-center justify-center w-10 h-10 border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface)] text-[var(--color-accent)] hover:text-[var(--color-primary)] transition-all"
-              >
-                <NavIcon name={item.iconName} className="w-[18px] h-[18px]" />
-              </a>
-            ))}
-          </nav>
-
-          {/* Controls */}
+          {/* Right Group: Desktop Nav Icons right next to Theme Switcher + Mobile Menu */}
           <div className="flex items-center gap-2.5">
+            <nav
+              aria-label="Navigasi utama"
+              className="hidden lg:flex items-center gap-1"
+            >
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-label={item.label}
+                  title={item.label}
+                  className="inline-flex items-center justify-center w-10 h-10 border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface)] text-[var(--color-accent)] hover:text-[var(--color-primary)] transition-all"
+                >
+                  <NavIcon name={item.iconName} className="w-[18px] h-[18px]" />
+                </a>
+              ))}
+            </nav>
+
             <div className="hidden sm:block">
               <ThemeSwitcher />
             </div>
