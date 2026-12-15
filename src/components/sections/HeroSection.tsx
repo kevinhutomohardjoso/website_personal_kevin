@@ -6,6 +6,7 @@ import { heroHighlights, profileData } from "@/content/portfolio";
 
 export function HeroSection() {
   const [imgError, setImgError] = useState(false);
+  const [kilauActive, setKilauActive] = useState(false);
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const portraitDesktopRef = useRef<HTMLDivElement | null>(null);
 
@@ -38,10 +39,17 @@ export function HeroSection() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-[var(--color-border)]"
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const relY = e.clientY - rect.top;
+        setKilauActive(relY <= rect.height * 0.55);
+      }}
+      onMouseLeave={() => setKilauActive(false)}
+      className={`relative overflow-hidden border-b border-[var(--color-border)] ${
+        kilauActive ? "hero-portfolio-active" : ""
+      }`}
     >
-
-      {/* Full-bleed Edge-to-Edge PORTFOLIO Backdrop with hover (desktop) & periodic sheen (mobile) */}
+      {/* Full-bleed Edge-to-Edge PORTFOLIO Backdrop with clean kilau sweep */}
       <div
         aria-hidden="true"
         className="select-none absolute inset-x-0 top-[2%] sm:top-[3%] lg:top-[3%] z-0 w-full overflow-hidden flex justify-center will-change-transform"
@@ -54,7 +62,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Foreground Content Layer (pointer-events-none on grid wrapper so PORTFOLIO behind empty space receives hover) */}
+      {/* Foreground Content Layer */}
       <div className="relative z-10 pointer-events-none mx-auto max-w-[var(--content-max)] px-5 sm:px-8 pt-2 sm:pt-4 pb-10 sm:pb-14">
         {/* Mobile & Tablet Layout (< lg) */}
         <div className="lg:hidden space-y-5 pointer-events-auto">

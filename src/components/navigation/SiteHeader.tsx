@@ -58,17 +58,22 @@ export function SiteHeader() {
             <img
               src="/images/kevin-logo.png"
               alt="Logo Kevin Hutomo Hardjoso"
-              className="brand-logo-img h-8 w-auto object-contain transition-opacity group-hover:opacity-80"
+              className="brand-logo-img h-9 w-auto object-contain transition-opacity group-hover:opacity-80 shrink-0"
             />
-            <span className="hidden md:inline text-xs uppercase tracking-[0.16em] text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors">
-              Portofolio Kevin Hardjoso by VinnArt
-            </span>
+            <div className="hidden md:flex flex-col leading-tight gap-0.5">
+              <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors">
+                Portofolio Kevin Hardjoso
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-accent)]">
+                by VinnArt
+              </span>
+            </div>
           </a>
 
-          {/* Desktop Nav (icon-only with accessible label & tooltip; mobile drawer keeps text) */}
+          {/* Desktop Nav (balanced center placement & proportional icon size; mobile drawer unchanged) */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden lg:flex items-center gap-3"
+            className="hidden lg:flex flex-1 items-center justify-center gap-2.5"
           >
             {NAV_ITEMS.map((item) => (
               <a
@@ -76,9 +81,9 @@ export function SiteHeader() {
                 href={item.href}
                 aria-label={item.label}
                 title={item.label}
-                className="inline-flex items-center justify-center w-10 h-10 text-[var(--color-accent)] hover:text-[var(--color-primary)] hover:scale-110 transition-all"
+                className="inline-flex items-center justify-center w-10 h-10 border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface)] text-[var(--color-accent)] hover:text-[var(--color-primary)] transition-all"
               >
-                <NavIcon name={item.iconName} className="w-4 h-4" />
+                <NavIcon name={item.iconName} className="w-[18px] h-[18px]" />
               </a>
             ))}
           </nav>
