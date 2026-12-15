@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), "Arial Narrow", system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Scroll Reveal */
+.reveal-section {
+  opacity: 0;
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translateY(28px);
+}
+
+.reveal-left {
+  transform: translateX(-28px);
+}
+
+.reveal-right {
+  transform: translateX(28px);
+}
+
+.reveal-scale {
+  transform: scale(0.95);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Portrait bottom edge feather (crisp, never muddy on Light mode) */
+.portrait-fade-edge {
+  mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+}
+
+[data-theme="light"] .portrait-fade-edge {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+/* Editorial Subtle Architectural Grid + Tactile Grain Background */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-editorial-dots {
+  background-image: radial-gradient(var(--color-text-muted) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.ambient-drift {
+  animation: ambientDrift 14s ease-in-out infinite;
+}
+
+@keyframes introIconPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes introTextUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-icon-pop {
+  opacity: 0;
+  animation: introIconPop 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-text-up {
+  opacity: 0;
+  animation: introTextUp 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introLineGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.intro-line-anim {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: introLineGrow 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Personal logo: white in Dark/AMOLED, pure black in Light mode */
+[data-theme="light"] .brand-logo-img {
+  filter: brightness(0);
+}
+
+/* Vercel Icons8 mark: black in Light mode, white in Dark/AMOLED */
+:root .vercel-icon-img,
+[data-theme="dark"] .vercel-icon-img,
+[data-theme="amoled"] .vercel-icon-img {
+  filter: invert(1);
+}
+
+[data-theme="light"] .vercel-icon-img {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .reveal-section {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+  }
+}

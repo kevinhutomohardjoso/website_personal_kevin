@@ -1,0 +1,55 @@
+/* Centralized Semantic Design Tokens (Light, Dark, AMOLED) */
+
+:root,
+[data-theme="dark"] {
+  --color-bg: #0e1116;
+  --color-surface: #151921;
+  --color-surface-elevated: #1c212c;
+  --color-text: #f2ede4;
+  --color-text-muted: #c4bfb6;
+  --color-primary: #e12d39;
+  --color-primary-contrast: #f2ede4;
+  --color-accent: #e8bd70;
+  --color-border: #252a34;
+  --color-focus: #d4a359;
+  --color-glow: rgba(225, 45, 57, 0.34);
+  --color-glow-secondary: rgba(212, 163, 89, 0.1);
+  --color-watermark: rgba(225, 45, 57, 0.72);
+  --shadow-soft: 0 20px 50px -24px rgba(0, 0, 0, 0.7);
+  --radius-card: 0.5rem;
+  --content-max: 76rem;
+}
+
+[data-theme="amoled"] {
+  --color-bg: #000000;
+  --color-surface: #0a0a0c;
+  --color-surface-elevated: #121216;
+  --color-text: #f2ede4;
+  --color-text-muted: #c7c2b8;
+  --color-primary: #d92638;
+  --color-primary-contrast: #f2ede4;
+  --color-accent: #f0c574;
+  --color-border: #1f1e24;
+  --color-focus: #d4a359;
+  --color-glow: rgba(217, 38, 56, 0.42);
+  --color-glow-secondary: rgba(212, 163, 89, 0.1);
+  --color-watermark: rgba(217, 38, 56, 0.78);
+  --shadow-soft: 0 20px 50px -24px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="light"] {
+  --color-bg: #efece6;
+  --color-surface: #e6e1d8;
+  --color-surface-elevated: #f8f6f2;
+  --color-text: #141416;
+  --color-text-muted: #3f3c38;
+  --color-primary: #991b1b;
+  --color-primary-contrast: #efece6;
+  --color-accent: #7a5114;
+  --color-border: #cfc9bd;
+  --color-focus: #991b1b;
+  --color-glow: rgba(153, 27, 27, 0.14);
+  --color-glow-secondary: rgba(140, 98, 35, 0.08);
+  --color-watermark: rgba(153, 27, 27, 0.28);
+  --shadow-soft: 0 20px 50px -24px rgba(20, 20, 22, 0.15);
+}
