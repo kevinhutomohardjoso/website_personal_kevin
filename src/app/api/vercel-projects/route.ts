@@ -52,8 +52,12 @@ function resolveLiveUrl(project: VercelApiProject): string | null {
 }
 
 export async function GET() {
-  const token = process.env.VERCEL_TOKEN?.trim();
-  const teamId = process.env.VERCEL_TEAM_ID?.trim();
+  const token = (
+    process.env.PORTFOLIO_VERCEL_TOKEN ?? process.env.VERCEL_TOKEN
+  )?.trim();
+  const teamId = (
+    process.env.PORTFOLIO_VERCEL_TEAM_ID ?? process.env.VERCEL_TEAM_ID
+  )?.trim();
 
   if (!token) {
     return NextResponse.json({
