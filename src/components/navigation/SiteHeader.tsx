@@ -60,26 +60,25 @@ export function SiteHeader() {
               alt="Logo Kevin Hutomo Hardjoso"
               className="brand-logo-img h-8 w-auto object-contain transition-opacity group-hover:opacity-80"
             />
-            <span className="hidden sm:inline text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors">
-              Portofolio Personal
+            <span className="hidden md:inline text-xs uppercase tracking-[0.16em] text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors">
+              Portofolio Kevin Hardjoso by VinnArt
             </span>
           </a>
 
-          {/* Desktop Nav */}
+          {/* Desktop Nav (icon-only with accessible label & tooltip; mobile drawer keeps text) */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden lg:flex items-center gap-6"
+            className="hidden lg:flex items-center gap-3"
           >
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors py-2 group"
+                aria-label={item.label}
+                title={item.label}
+                className="inline-flex items-center justify-center w-10 h-10 text-[var(--color-accent)] hover:text-[var(--color-primary)] hover:scale-110 transition-all"
               >
-                <span className="text-[var(--color-accent)] group-hover:text-[var(--color-primary)] transition-colors">
-                  <NavIcon name={item.iconName} />
-                </span>
-                <span>{item.label}</span>
+                <NavIcon name={item.iconName} className="w-4 h-4" />
               </a>
             ))}
           </nav>

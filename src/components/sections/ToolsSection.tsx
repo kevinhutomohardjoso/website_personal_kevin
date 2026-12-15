@@ -136,9 +136,11 @@ export function ToolsSection() {
                       key={tool.id}
                       direction="scale"
                       delayMs={idx * 80}
-                      className="flex items-center gap-4 p-4 border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)] transition-colors"
+                      className="group flex items-center gap-4 p-4 border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-elevated)] transition-colors"
                     >
-                      <ToolBrandIcon brandKey={tool.brandKey} name={tool.name} />
+                      <div className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-0.5 group-hover:rotate-3">
+                        <ToolBrandIcon brandKey={tool.brandKey} name={tool.name} />
+                      </div>
                       <div className="min-w-0">
                         <h4 className="text-sm font-semibold text-[var(--color-text)] truncate">
                           {tool.name}

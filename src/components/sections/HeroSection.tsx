@@ -41,24 +41,23 @@ export function HeroSection() {
       className="relative overflow-hidden border-b border-[var(--color-border)]"
     >
 
-      {/* Full-bleed Edge-to-Edge PORTFOLIO Backdrop with subtle parallax */}
+      {/* Full-bleed Edge-to-Edge PORTFOLIO Backdrop with hover (desktop) & periodic sheen (mobile) */}
       <div
-        ref={backdropRef}
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-x-0 top-[2%] sm:top-[3%] lg:top-[3%] z-0 w-full overflow-hidden flex justify-center will-change-transform"
+        className="select-none absolute inset-x-0 top-[2%] sm:top-[3%] lg:top-[3%] z-0 w-full overflow-hidden flex justify-center will-change-transform"
       >
         <div
-          className="font-display font-bold uppercase text-center whitespace-nowrap leading-[0.82] tracking-[-0.02em] text-[20.5vw] lg:text-[17.5vw]"
-          style={{ color: "var(--color-primary)" }}
+          ref={backdropRef}
+          className="portfolio-word font-display font-bold uppercase text-center whitespace-nowrap leading-[0.82] tracking-[-0.02em] text-[20.5vw] lg:text-[17.5vw] cursor-default"
         >
           PORTFOLIO
         </div>
       </div>
 
-      {/* Foreground Content Layer */}
-      <div className="relative z-10 mx-auto max-w-[var(--content-max)] px-5 sm:px-8 pt-2 sm:pt-4 pb-10 sm:pb-14">
+      {/* Foreground Content Layer (pointer-events-none on grid wrapper so PORTFOLIO behind empty space receives hover) */}
+      <div className="relative z-10 pointer-events-none mx-auto max-w-[var(--content-max)] px-5 sm:px-8 pt-2 sm:pt-4 pb-10 sm:pb-14">
         {/* Mobile & Tablet Layout (< lg) */}
-        <div className="lg:hidden space-y-5">
+        <div className="lg:hidden space-y-5 pointer-events-auto">
           {/* Large Centered Portrait overlapping in front of PORTFOLIO */}
           <div className="flex justify-center">
             <div className="relative w-72 h-80 sm:w-96 sm:h-[420px] flex items-end justify-center">
@@ -133,7 +132,7 @@ export function HeroSection() {
         {/* Desktop Poster Spread (>= lg): Side columns sit cleanly below PORTFOLIO baseline; Center portrait rises in front of PORTFOLIO */}
         <div className="hidden lg:grid grid-cols-12 gap-6 items-end">
           {/* Left Identity & Horizontal CTAs (4 cols) */}
-          <div className="col-span-4 relative z-20 space-y-5 pb-4 pt-[15vw]">
+          <div className="col-span-4 relative z-20 pointer-events-auto space-y-5 pb-4 pt-[15vw]">
             <div className="space-y-2">
               <h1
                 id="hero-heading"
@@ -171,7 +170,7 @@ export function HeroSection() {
           </div>
 
           {/* Center Huge Pop-Up Portrait Overlapping PORTFOLIO & in front of right pillars (5 cols) */}
-          <div className="col-span-5 relative z-20 flex justify-center self-end">
+          <div className="col-span-5 relative z-20 pointer-events-auto flex justify-center self-end">
             <div
               ref={portraitDesktopRef}
               className="relative w-full h-[540px] xl:h-[620px] flex items-end justify-center will-change-transform"
@@ -195,7 +194,7 @@ export function HeroSection() {
           </div>
 
           {/* Right Verified Pillars cleanly behind portrait layer, without border lines */}
-          <div className="col-span-3 relative z-0 space-y-6 pb-4 pt-[15vw] text-right">
+          <div className="col-span-3 relative z-0 pointer-events-none space-y-6 pb-4 pt-[15vw] text-right">
             {heroHighlights.map((item) => (
               <div key={item.value}>
                 <div className="font-display text-2xl xl:text-3xl tracking-wide text-[var(--color-accent)]">
