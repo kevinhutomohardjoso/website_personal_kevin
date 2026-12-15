@@ -40,18 +40,21 @@ function VercelTriangle({ className = "w-3.5 h-3.5" }: { className?: string }) {
 }
 
 function getPreviewCandidates(
-  liveUrl: string,
+  project: VercelProjectItem,
   mode: "desktop" | "mobile" = "desktop"
 ): string[] {
-  const encoded = encodeURIComponent(liveUrl);
+  if (project.previewImage && mode === "desktop") {
+    return [project.previewImage];
+  }
+  const encoded = encodeURIComponent(project.liveUrl);
   if (mode === "mobile") {
     return [
-      `https://image.thum.io/get/width/420/crop/820/${liveUrl}`,
+      `https://image.thum.io/get/width/420/crop/820/${project.liveUrl}`,
       `https://api.microlink.io/?url=${encoded}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=390&viewport.height=844&viewport.isMobile=true`,
     ];
   }
   return [
-    `https://image.thum.io/get/width/1280/crop/800/${liveUrl}`,
+    `https://image.thum.io/get/width/1280/crop/800/${project.liveUrl}`,
     `https://api.microlink.io/?url=${encoded}&screenshot=true&meta=false&embed=screenshot.url`,
   ];
 }
@@ -174,7 +177,7 @@ export function ProjectsSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {(showAllVercel ? projects : projects.slice(0, 4)).map((project, idx) => {
-              const candidates = getPreviewCandidates(project.liveUrl, "desktop");
+              const candidates = getPreviewCandidates(project, "desktop");
               const step = fallbackStep[project.id] ?? 0;
               const imgSrc = candidates[Math.min(step, candidates.length - 1)];
 
@@ -405,15 +408,23 @@ export function ProjectsSection() {
             </div>
 
             <div className="flex-1 overflow-y-auto bg-[var(--color-surface)] p-3 sm:p-5 flex items-center justify-center">
-              <iframe
-                src={zoomedProject.liveUrl}
-                title={`Live preview ${zoomMode} ${zoomedProject.name}`}
-                className={`border border-[var(--color-border)] bg-white transition-all duration-300 ${
-                  zoomMode === "mobile"
-                    ? "w-[390px] max-w-full h-[65vh]"
-                    : "w-full h-[65vh]"
-                }`}
-              />
+              {zoomedProject.previewImage && zoomMode === "desktop" ? (
+                <img
+                  src={zoomedProject.previewImage}
+                  alt={`Preview ${zoomedProject.name}`}
+                  className="w-full h-auto max-h-[65vh] object-contain border border-[var(--color-border)] bg-[var(--color-bg)]"
+                />
+              ) : (
+                <iframe
+                  src={zoomedProject.liveUrl}
+                  title={`Live preview ${zoomMode} ${zoomedProject.name}`}
+                  className={`border border-[var(--color-border)] bg-white transition-all duration-300 ${
+                    zoomMode === "mobile"
+                      ? "w-[390px] max-w-full h-[65vh]"
+                      : "w-full h-[65vh]"
+                  }`}
+                />
+              )}
             </div>
 
             <div className="px-5 py-4 border-t border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">

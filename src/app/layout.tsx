@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   title: "Kevin Hutomo Hardjoso — Portofolio Profesional",
   description:
     "Website portofolio pribadi Kevin Hutomo Hardjoso — profesional di bidang administrasi, pengelolaan data, penagihan, dan monitoring operasional.",
+  icons: {
+    icon: "/images/kevin-logo.png",
+    apple: "/images/kevin-logo.png",
+  },
   openGraph: {
     title: "Kevin Hutomo Hardjoso — Portofolio Profesional",
     description:

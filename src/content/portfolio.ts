@@ -84,6 +84,7 @@ export interface VercelProjectItem {
   description: string;
   liveUrl: string;
   stack: string;
+  previewImage?: string;
 }
 
 export const vercelProfileUrl = "https://vercel.com/vinn-art";
