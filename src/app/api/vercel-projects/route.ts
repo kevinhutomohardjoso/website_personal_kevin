@@ -51,6 +51,8 @@ function resolveLiveUrl(project: VercelApiProject): string | null {
   return null;
 }
 
+const EXCLUDED_PROJECTS = new Set(["website-personal-kevin"]);
+
 export async function GET() {
   const token = (
     process.env.PORTFOLIO_VERCEL_TOKEN ?? process.env.VERCEL_TOKEN
@@ -91,6 +93,7 @@ export async function GET() {
     const apiProjects = payload.projects ?? [];
 
     const mapped: VercelProjectItem[] = [...apiProjects]
+      .filter((p) => !EXCLUDED_PROJECTS.has(p.name.toLowerCase()))
       .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
       .map((p) => {
         const liveUrl = resolveLiveUrl(p);
